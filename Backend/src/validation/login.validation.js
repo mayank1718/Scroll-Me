@@ -8,7 +8,6 @@ const validate = (req, res, next) => {
       message: errors.array(),
     });
   }
-
   next();
 };
 

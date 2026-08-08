@@ -1,15 +1,56 @@
+import { useEffect, useRef, useState } from "react";
+
 const ReelCard = ({ reel }) => {
+  const videoRef = useRef(null);
+
+  const [isPaused, setIsPaused] = useState(false);
+
+useEffect(() => {
+  const video = videoRef.current;
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) {
+        if (!isPaused) {
+          video.play();
+        }
+      } else {
+        video.pause();
+      }
+    },
+    {
+      threshold: 0.7,
+    },
+  );
+
+  observer.observe(video);
+
+  return () => observer.disconnect();
+}, [isPaused]);
+
+ const togglePlay = () => {
+   const video = videoRef.current;
+
+   if (video.paused) {
+     video.play();
+     setIsPaused(false);
+   } else {
+     video.pause();
+     setIsPaused(true);
+   }
+ };
+
   return (
     <div className="flex h-[calc(100vh-64px)] w-full snap-start snap-always justify-center bg-black">
       {/* Reel Container */}
       <div className="relative h-full w-full overflow-hidden bg-zinc-900 lg:w-[40%]">
         {/* Video */}
         <video
+          ref={videoRef}
           src={reel.reelUrl}
-          autoPlay
-          muted
           loop
           playsInline
+          onClick={togglePlay}
           className="h-full w-full object-cover"
         />
         {/* Dark Gradient */}
@@ -117,8 +158,7 @@ const ReelCard = ({ reel }) => {
                 via-pink-500
                 to-orange-400
                 font-bold
-              ">
-            </div>
+              "></div>
 
             {/* Username */}
             <span className="truncate text-sm font-semibold">

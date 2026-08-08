@@ -20,19 +20,13 @@ const BottomNav = () => {
             <Image size={24} strokeWidth={2} />
             <span className="text-[11px]">Posts</span>
           </NavLink>
-          <label htmlFor="reel">
+          <NavLink className={navClass} to="/upload-reel">
             <CirclePlus
               size={36}
               strokeWidth={2.2}
               className="text-white transition-transform duration-200 active:scale-90"
-            />{" "}
-          </label>
-          <input
-            accept="image/*,video/*"
-            type="file"
-            id="reel"
-            hidden
-          />
+            />
+          </NavLink>
           <NavLink to="/profile" className={navClass}>
             <UserRound size={24} strokeWidth={2} />
             <span className="text-[11px]">Profile</span>

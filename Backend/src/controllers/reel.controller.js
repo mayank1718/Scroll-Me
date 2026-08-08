@@ -7,7 +7,7 @@ async function createReel(req, res) {
   const userId = req.user.userId;
   const reelFile = await storageService.uploadReel({
     buffer: reelData.buffer,
-    filename: reelData.originalname + ".jpeg",
+    filename: reelData.originalname + ".mp4",
     foalder: "/marco1718/reels",
   });
 

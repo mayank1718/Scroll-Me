@@ -7,7 +7,6 @@ const HomeNav = () => {
         <h1 className="text-xl font-bold tracking-tight">
           Scroll <span className="text-sky-600">Me</span>
         </h1>
-
         <div className="flex items-center gap-1 rounded-full bg-zinc-900 p-1">
           <NavLink
             to="/reels"
@@ -20,7 +19,6 @@ const HomeNav = () => {
             }>
             Reels
           </NavLink>
-
           <NavLink
             to="/posts"
             className={({ isActive }) =>

@@ -3,16 +3,24 @@ import ReelCard from "../components/ReelCard";
 import { useReel } from "../hooks/useReel";
 
 const Reels = () => {
-  const { getFeed, reelFeed } = useReel();
+  const { getFeed, reelFeed, loading } = useReel();
 
   useEffect(() => {
     getFeed();
   }, []);
 
+  if (loading) {
+    return (
+      <main className="h-screen w-full bg-slate-950 flex justify-center items-center text-3xl text-slate-200">
+        {" "}
+        <h1>Reel loading, please wait...</h1>{" "}
+      </main>
+    );
+  }
+
   return (
     <div className="h-[calc(100vh-64px)] snap-y snap-mandatory overflow-y-auto scrollbar-none bg-black">
       {reelFeed.map((reel) => {
-        console.log(reel);
         return <ReelCard reel={reel} />;
       })}
     </div>

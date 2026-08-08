@@ -10,3 +10,10 @@ export async function getReel() {
   return response.data;
 }
 
+export async function uploadReel(file, caption) {
+  const formData = new FormData();
+  formData.append("reels", file);
+  formData.append("caption", caption);
+  const response = await api.post("/api/reels", formData);
+  return response.data;
+}
