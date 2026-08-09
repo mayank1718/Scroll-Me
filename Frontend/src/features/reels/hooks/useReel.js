@@ -1,10 +1,19 @@
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { ReelContext } from "../Reels.Context";
-import { getReel, uploadReel } from "../services/reels.api";
+import { GetMyReel, getReel, uploadReel } from "../services/reels.api";
 
 export function useReel() {
   const Context = useContext(ReelContext);
-  const { reel, setLoading, reelFeed, setReelFeed, loading, setReel } = Context;
+  const {
+    reel,
+    myReel,
+    setMyReel,
+    setLoading,
+    reelFeed,
+    setReelFeed,
+    loading,
+    setReel,
+  } = Context;
 
   async function getFeed() {
     setLoading(true);
@@ -20,8 +29,21 @@ export function useReel() {
     getFeed();
   }
 
+  async function handleGetMyReel() {
+    setLoading(true);
+    const data = await GetMyReel();
+    setMyReel(data.myReel);
+    setLoading(false);
+  }
+  useEffect(() => {
+    handleGetMyReel();
+  }, []);
+
   return {
     getFeed,
+    handleGetMyReel,
+    myReel,
+    setMyReel,
     handleUploadReel,
     setLoading,
     loading,

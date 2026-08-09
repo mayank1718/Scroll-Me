@@ -5,6 +5,8 @@ import Login from "./features/auth/pages/Login";
 import Register from "./features/auth/pages/Register";
 import Protected from "./features/auth/components/Protected";
 import UploadReel from "./features/reels/models/UploadReel";
+import Profile from "./features/reels/pages/Profile";
+import UploadPost from "./features/reels/models/UploadReel";
 
 export function AppRouter() {
   return (
@@ -23,11 +25,11 @@ export function AppRouter() {
         {/* /reels */}
         <Route path="reels" element={<Reels />} />
       </Route>
+      <Route path="/upload-reel" element={<UploadReel />} />
+      <Route path="/profile" element={<Profile />} />
 
       {/* Authentication */}
       <Route path="/login" element={<Login />} />
-      <Route path="/upload-reel" element={<UploadReel />} />
-
       <Route path="/register" element={<Register />} />
     </Routes>
   );

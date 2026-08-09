@@ -17,3 +17,8 @@ export async function uploadReel(file, caption) {
   const response = await api.post("/api/reels", formData);
   return response.data;
 }
+
+export async function GetMyReel() {
+  const response = await api.get("/api/reels/my/reel");
+  return response.data;
+}

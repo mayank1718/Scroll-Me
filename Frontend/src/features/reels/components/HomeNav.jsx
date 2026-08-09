@@ -1,6 +1,7 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 
 const HomeNav = () => {
+  const navigate = useNavigate();
   return (
     <nav className="sticky top-0 z-50 border-b border-zinc-800 bg-black/80 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4">
@@ -10,6 +11,7 @@ const HomeNav = () => {
         <div className="flex items-center gap-1 rounded-full bg-zinc-900 p-1">
           <NavLink
             to="/reels"
+            onClick={navigate("/upload-reel")}
             className={({ isActive }) =>
               `rounded-full px-6 py-2 text-sm font-medium transition-all duration-200 ${
                 isActive
@@ -17,18 +19,7 @@ const HomeNav = () => {
                   : "text-zinc-400 hover:text-white"
               }`
             }>
-            Reels
-          </NavLink>
-          <NavLink
-            to="/posts"
-            className={({ isActive }) =>
-              `rounded-full px-6 py-2 text-sm font-medium transition-all duration-200 ${
-                isActive
-                  ? "bg-white text-black"
-                  : "text-zinc-400 hover:text-white"
-              }`
-            }>
-            Posts
+            Upload post
           </NavLink>
         </div>
         <div className="flex gap-2 items-center">

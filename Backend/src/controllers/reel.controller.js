@@ -28,7 +28,7 @@ async function getReel(req, res) {
     .find({})
     .populate("userId", "username")
     .sort({ createdAt: -1 });
-  
+
   if (!reels) {
     return res.status(404).json({
       message: "reel not found",
@@ -62,4 +62,18 @@ async function getReelDetails(req, res) {
   });
 }
 
-module.exports = { createReel, getReel, getReelDetails };
+async function getMyReel(req, res) {
+  const userId = req.user.userId;
+    const myReel = await reelModel.find({ userId });
+    if (!myReel) {
+      return res.status(400).json({
+        message: "reel not found",
+      });
+    }
+    res.status(200).json({
+      message: "reel fetched successfully",
+      myReel,
+    });
+}
+
+module.exports = { createReel, getReel, getReelDetails, getMyReel };

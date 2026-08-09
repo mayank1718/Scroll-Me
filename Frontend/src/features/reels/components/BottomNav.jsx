@@ -7,7 +7,6 @@ const BottomNav = () => {
       isActive ? "text-white" : "text-zinc-500"
     }`;
 
-
   return (
     <>
       <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-zinc-800 bg-black/95 backdrop-blur-md lg:hidden">
@@ -15,10 +14,6 @@ const BottomNav = () => {
           <NavLink to="/reels" className={navClass}>
             <Clapperboard size={24} strokeWidth={2} />
             <span className="text-[11px]">Reels</span>
-          </NavLink>
-          <NavLink to="/posts" className={navClass}>
-            <Image size={24} strokeWidth={2} />
-            <span className="text-[11px]">Posts</span>
           </NavLink>
           <NavLink className={navClass} to="/upload-reel">
             <CirclePlus
