@@ -1,18 +1,19 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { BrowserRouter } from "react-router-dom";
 import { AppRouter } from "./App.routes";
-import { AuthProvider } from "./features/auth/Auth.context";
-import { ReelContextProvider } from "./features/reels/Reels.Context";
+import { useAuth } from "./features/auth/hooks/useAuth";
 
 const App = () => {
+  const { handleGet } = useAuth();
+
+  useEffect(() => {
+    handleGet();
+  }, []);
+
   return (
-    <AuthProvider>
-      <ReelContextProvider>
-        <BrowserRouter>
-          <AppRouter />
-        </BrowserRouter>
-      </ReelContextProvider>
-    </AuthProvider>
+    <BrowserRouter>
+      <AppRouter />
+    </BrowserRouter>
   );
 };
 

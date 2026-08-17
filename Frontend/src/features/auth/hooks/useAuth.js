@@ -11,10 +11,10 @@ export const useAuth = () => {
     try {
       const response = await login({ username, password });
       setUser(response.user);
-      return true
+      return true;
     } catch (err) {
       console.log(err);
-      return false
+      return false;
     } finally {
       setLoading(false);
     }
@@ -25,10 +25,10 @@ export const useAuth = () => {
     try {
       const response = await register({ username, email, password });
       setUser(response.user);
-      return true
+      return true;
     } catch (err) {
       console.log(err);
-      return false
+      return false;
     } finally {
       setLoading(false);
     }
@@ -40,32 +40,28 @@ export const useAuth = () => {
     try {
       const response = await getMe();
       setUser(response.user);
-      return true
+      return true;
     } catch (err) {
       console.log(err);
-      return false
+      return false;
     } finally {
       setLoading(false);
     }
   };
-
+ 
   const handleLogout = async () => {
     setLoading(true);
     try {
       await logout();
       setUser(null);
-      return true
+      return true;
     } catch (err) {
       console.log(err);
-      return false
+      return false;
     } finally {
       setLoading(false);
     }
   };
-
-  useEffect(() => {
-    handleGet();
-  },[])
 
   return {
     loading,

@@ -14,8 +14,5 @@ reelRoute.get("/my/reel", identifyUser, reelController.getMyReel);
 
 reelRoute.post("/like/:reelId", identifyUser, reelController.likeReel);
 
-reelRoute.post("/unlike/:reelId", identifyUser, reelController.unlikeReel);
-
-reelRoute.get("/:reelId", identifyUser, reelController.getReelDetails);
 
 module.exports = reelRoute;

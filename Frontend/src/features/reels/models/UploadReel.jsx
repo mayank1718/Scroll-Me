@@ -6,23 +6,19 @@ import { useNavigate } from "react-router-dom";
 const UploadReel = () => {
   const [file, setFile] = useState(null);
   const [caption, setCaption] = useState("");
+  const inputFile = useRef();
   const { handleUploadReel, loading } = useReel();
   const navigate = useNavigate();
+  const videoUrl = useMemo(() => {
+    if (!file) return null;
 
-  const inputFile = useRef();
-
-  if (loading) {
-    return (
-      <main className="w-full min-h-screen bg-slate-800 text-2xl text-slate-200 flex justify-center items-center">
-        <h1>Reel Uploading....</h1>
-      </main>
-    );
-  }
+    return URL.createObjectURL(file);
+  }, [file]);
 
   const handleFileChange = () => {
-      const selectedFile = inputFile.current.files[0];
-      console.log(caption);
-      
+    const selectedFile = inputFile.current.files[0];
+    console.log(caption);
+
     if (selectedFile) {
       setFile(selectedFile);
     }
@@ -32,6 +28,14 @@ const UploadReel = () => {
     navigate("/reels");
   }
 
+  if (loading) {
+    return (
+      <main className="w-full min-h-screen bg-slate-800 text-2xl text-slate-200 flex justify-center items-center">
+        <h1>Reel Uploading....</h1>
+      </main>
+    );
+  }
+
   const handleUpload = async () => {
     if (!file) {
       alert("Please select a video");
@@ -39,14 +43,8 @@ const UploadReel = () => {
     }
     await handleUploadReel(file, caption);
     navigate("/reels");
-    };
-    
-    const videoUrl = useMemo(() => {
-      if (!file) return null;
+  };
 
-      return URL.createObjectURL(file);
-    }, [file]);
-    
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm lg:px-4 p-2">
       <div

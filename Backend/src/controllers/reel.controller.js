@@ -88,7 +88,7 @@ async function likeReel(req, res) {
   }
   await likeModel.create({
     user: user,
-    reel: reel,
+    reel: reelId,
   });
   return res.status(200).json({
     message: "reel liked successfully",

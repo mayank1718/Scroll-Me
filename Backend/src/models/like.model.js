@@ -16,7 +16,6 @@ const likeSchema = new mongoose.Schema(
 );
 likeSchema.index({ reel: 1, user: 1 }, { unique: true });
 
-
 const likeModel = mongoose.model("likes", likeSchema);
 
 module.exports = likeModel;

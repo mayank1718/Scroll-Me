@@ -1,12 +1,11 @@
 import { Settings, Grid3X3, Bookmark, UserRoundPlus } from "lucide-react";
 import { useReel } from "../hooks/useReel";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../auth/hooks/useAuth";
 const dummyUser = {
   username: "mayank_dev",
-  name: "Mayank Mishra",
   bio: "Full Stack Developer 🚀",
   profilePic: "https://i.pravatar.cc/150?img=12",
-  posts: 24,
   followers: 1250,
   following: 380,
 };
@@ -14,14 +13,15 @@ const dummyUser = {
 export default function Profile() {
   const navigate = useNavigate();
   const { myReel } = useReel();
-
+  const { user } = useAuth();
+  const username = user?.username || "Guest"
   return (
     <div className="min-h-screen bg-black/15 text-slate-200">
       {/* Header */}
       <div className="mx-auto max-w-3xl px-4 py-6">
         {/* Top bar */}
         <div className="mb-8 flex items-center justify-between">
-          <h1 className="text-xl font-bold">{dummyUser.username}</h1>
+          <h1 className="text-xl font-bold">{username}</h1>
 
           <button className="rounded-full p-2 hover:bg-zinc-800 cursor-pointer transition-all ease-in duration-300 active:scale-95 ">
             <Settings size={22} />
