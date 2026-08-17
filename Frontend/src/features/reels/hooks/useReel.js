@@ -1,6 +1,12 @@
 import { useContext, useEffect } from "react";
 import { ReelContext } from "../Reels.Context";
-import { GetMyReel, getReel, uploadReel } from "../services/reels.api";
+import {
+  GetMyReel,
+  getReel,
+  likeReel,
+  unlikeReel,
+  uploadReel,
+} from "../services/reels.api";
 
 export function useReel() {
   const Context = useContext(ReelContext);
@@ -18,7 +24,7 @@ export function useReel() {
   async function getFeed() {
     setLoading(true);
     const data = await getReel();
-    setReelFeed(data.reels);
+    setReelFeed(data.result);
     setLoading(false);
   }
 
@@ -35,21 +41,26 @@ export function useReel() {
     setMyReel(data.myReel);
     setLoading(false);
   }
-  useEffect(() => {
-    handleGetMyReel();
-  }, []);
+
+  async function handleLikeReel({ reelId }) {
+    await likeReel({ reelId });
+    getFeed();
+  }
+
+   async function handleUnlikeReel({ reelId }) {
+     await unlikeReel({ reelId });
+     getFeed();
+   }
 
   return {
     getFeed,
+    handleUnlikeReel,
+    handleLikeReel,
     handleGetMyReel,
     myReel,
-    setMyReel,
     handleUploadReel,
-    setLoading,
     loading,
     reel,
     reelFeed,
-    setReelFeed,
-    setReel,
   };
 }

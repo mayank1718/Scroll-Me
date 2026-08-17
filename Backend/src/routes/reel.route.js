@@ -6,15 +6,11 @@ const identifyUser = require("../middlewares/auth.middleware");
 
 reelRoute.post("/",identifyUser,upload.single("reels"),reelController.createReel);
 
-reelRoute.get("/", identifyUser, reelController.getReel);
+reelRoute.get("/myReel", identifyUser, reelController.getMyReel);
 
-reelRoute.get("/feed", identifyUser, reelController.getFeed);
+reelRoute.post("/like/:reelId", identifyUser, reelController.likeReel);
 
-reelRoute.get("/my/reel", identifyUser, reelController.getMyReel);
-
-reelRoute.post("/:reelId/like", identifyUser, reelController.likeReel);
-
-reelRoute.delete("/:reelId/unlike", identifyUser, reelController.unlikeReel);
+reelRoute.delete("/unlike/:reelId", identifyUser, reelController.unlikeReel);
 
 reelRoute.get("/get-feed", identifyUser, reelController.getFeed);
 

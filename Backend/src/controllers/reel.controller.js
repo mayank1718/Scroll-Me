@@ -15,30 +15,12 @@ async function createReel(req, res) {
   const reel = await reelModel.create({
     reelUrl: reelFile.url,
     caption,
-    userId,
+    user: userId,
   });
 
   res.status(200).json({
     message: "reel uploaded",
     reel,
-  });
-}
-
-async function getReel(req, res) {
-  const reels = await reelModel
-    .find({})
-    .populate("userId", "username")
-    .sort({ createdAt: -1 });
-
-  if (!reels) {
-    return res.status(404).json({
-      message: "reel not found",
-    });
-  }
-
-  res.status(200).json({
-    message: "reels fetched successfully ",
-    reels,
   });
 }
 
@@ -86,6 +68,12 @@ async function likeReel(req, res) {
       message: "reel not found",
     });
   }
+  const isLiked = await likeModel.findOne({ reel: reelId, user: user });
+  if (isLiked) {
+    return res.status(400).json({
+      message: "reel already liked",
+    });
+  }
   await likeModel.create({
     user: user,
     reel: reelId,
@@ -113,11 +101,11 @@ async function unlikeReel(req, res) {
 
 async function getFeed(req, res) {
   const user = req.user;
-  const reels = await reelModel.find().lean();
+  const reels = await reelModel.find().populate("userId", "username").lean();
   const result = await Promise.all(
     reels.map(async (reel) => {
       const isLiked = await likeModel.findOne({
-        user: user.id,
+        user: user.userId,
         reel: reel._id,
       });
       reel.isLiked = Boolean(isLiked);
@@ -132,7 +120,6 @@ async function getFeed(req, res) {
 
 module.exports = {
   createReel,
-  getReel,
   getReelDetails,
   getMyReel,
   likeReel,

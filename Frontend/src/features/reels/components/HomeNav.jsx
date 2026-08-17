@@ -1,6 +1,9 @@
 import { NavLink } from "react-router-dom";
+import { useAuth } from "../../auth/hooks/useAuth";
 
 const HomeNav = () => {
+  const { user } = useAuth()
+  
   return (
     <nav className="sticky top-0 z-50 border-b border-zinc-800 bg-black/80 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4">
@@ -28,11 +31,10 @@ const HomeNav = () => {
               alt=""
             />
           </div>
-          <h2>Test-user</h2>
+          <h2> {user.username} </h2>
         </div>
       </div>
     </nav>
   );
 };
-
 export default HomeNav;

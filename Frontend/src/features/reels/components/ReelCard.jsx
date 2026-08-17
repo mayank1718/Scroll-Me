@@ -1,44 +1,44 @@
 import { useEffect, useRef, useState } from "react";
+import { Heart, MessageCircle, Send } from "lucide-react";
 
-const ReelCard = ({ reel }) => {
+const ReelCard = ({ reel, like, unlike }) => {
   const videoRef = useRef(null);
-
   const [isPaused, setIsPaused] = useState(false);
 
-useEffect(() => {
-  const video = videoRef.current;
+  useEffect(() => {
+    const video = videoRef.current;
 
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting) {
-        if (!isPaused) {
-          video.play();
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          if (!isPaused) {
+            video.play();
+          }
+        } else {
+          video.pause();
         }
-      } else {
-        video.pause();
-      }
-    },
-    {
-      threshold: 0.7,
-    },
-  );
+      },
+      {
+        threshold: 0.7,
+      },
+    );
 
-  observer.observe(video);
+    observer.observe(video);
 
-  return () => observer.disconnect();
-}, [isPaused]);
+    return () => observer.disconnect();
+  }, [isPaused]);
 
- const togglePlay = () => {
-   const video = videoRef.current;
+  const togglePlay = () => {
+    const video = videoRef.current;
 
-   if (video.paused) {
-     video.play();
-     setIsPaused(false);
-   } else {
-     video.pause();
-     setIsPaused(true);
-   }
- };
+    if (video.paused) {
+      video.play();
+      setIsPaused(false);
+    } else {
+      video.pause();
+      setIsPaused(true);
+    }
+  };
 
   return (
     <div className="flex h-[calc(100vh-64px)] w-full snap-start snap-always justify-center bg-black">
@@ -68,62 +68,34 @@ useEffect(() => {
             gap-5
           ">
           {/* Like */}
-          <button className="flex flex-col items-center gap-1 text-white">
-            <span
-              className="
-                flex
-                h-11
-                w-11
-                items-center
-                justify-center
-                rounded-full
-                bg-black/40
-                text-2xl
-                backdrop-blur-md
-              ">
-              ♡
-            </span>
-
+          <button
+            onClick={() => {
+              if (reel.isLiked) {
+                unlike(reel._id);
+              } else {
+                like(reel._id);
+              }
+            }}
+            className="flex flex-col items-center gap-1 text-white">
+            <Heart
+              size={28}
+              className={
+                reel.isLiked ? "fill-red-500 text-red-500" : "text-white"
+              }
+            />
             <span className="text-xs font-medium">10</span>
           </button>
 
           {/* Comment */}
           <button className="flex flex-col items-center gap-1 text-white">
-            <span
-              className="
-                flex
-                h-11
-                w-11
-                items-center
-                justify-center
-                rounded-full
-                bg-black/40
-                text-xl
-                backdrop-blur-md
-              ">
-              💬
-            </span>
+            <MessageCircle size={22} />
 
             <span className="text-xs font-medium">3</span>
           </button>
 
           {/* Share */}
           <button className="flex flex-col items-center gap-1 text-white">
-            <span
-              className="
-                flex
-                h-11
-                w-11
-                items-center
-                justify-center
-                rounded-full
-                bg-black/40
-                text-xl
-                backdrop-blur-md
-              ">
-              ↗
-            </span>
-
+            <Send size={22} />
             <span className="text-xs font-medium">Share</span>
           </button>
         </div>

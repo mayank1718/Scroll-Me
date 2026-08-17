@@ -6,7 +6,7 @@ const api = axios.create({
 });
 
 export async function getReel() {
-  const response = await api.get("/api/reels/");
+  const response = await api.get("/api/reels/get-feed");
   return response.data;
 }
 
@@ -19,6 +19,16 @@ export async function uploadReel(file, caption) {
 }
 
 export async function GetMyReel() {
-  const response = await api.get("/api/reels/my/reel");
+  const response = await api.get("/api/reels/myReel");
+  return response.data;
+}
+
+export async function likeReel({ reelId }) {
+  const response = await api.post("/api/reels/like/" + reelId);
+  return response.data;
+}
+
+export async function unlikeReel({ reelId }) {
+  const response = await api.delete("/api/reels/unlike/" + reelId);
   return response.data;
 }
