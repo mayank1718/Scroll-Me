@@ -12,7 +12,10 @@ reelRoute.get("/feed", identifyUser, reelController.getFeed);
 
 reelRoute.get("/my/reel", identifyUser, reelController.getMyReel);
 
-reelRoute.post("/like/:reelId", identifyUser, reelController.likeReel);
+reelRoute.post("/:reelId/like", identifyUser, reelController.likeReel);
 
+reelRoute.delete("/:reelId/unlike", identifyUser, reelController.unlikeReel);
+
+reelRoute.get("/get-feed", identifyUser, reelController.getFeed);
 
 module.exports = reelRoute;
