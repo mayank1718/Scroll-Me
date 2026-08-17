@@ -13,9 +13,10 @@ app.use(cors({
 /* require routes */
 const authRoute = require("./routes/auth.route");
 const reelRoute = require("./routes/reel.route")
-
+const commentRoute = require("./routes/comment.route")
 /* use routes */
 app.use("/api/auth", authRoute);
 app.use("/api/reels", reelRoute);
+app.use("/api/comments", commentRoute);
 
 module.exports = app;

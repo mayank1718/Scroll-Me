@@ -7,7 +7,7 @@ export const ReelContextProvider = ({ children }) => {
   const [reelFeed, setReelFeed] = useState([]);
   const [loading, setLoading] = useState(false);
   const [myReel, setMyReel] = useState([]);
-
+  const [comments, setComments] = useState([]);
   return (
     <ReelContext.Provider
       value={{
@@ -16,6 +16,8 @@ export const ReelContextProvider = ({ children }) => {
         reelFeed,
         myReel,
         setMyReel,
+        comments,
+        setComments,
         setReelFeed,
         loading,
         setReel,

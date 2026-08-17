@@ -32,3 +32,13 @@ export async function unlikeReel({ reelId }) {
   const response = await api.delete("/api/reels/unlike/" + reelId);
   return response.data;
 }
+
+export async function sendComment({ reelId }) {
+  const response = await api.post("/api/comments/" + reelId);
+  return response.data;
+}
+
+export async function getComment({ reelId }) {
+  const response = await api.get("/api/comments/" + reelId);
+  return response.data;
+}
