@@ -2,6 +2,7 @@ import { Settings, Grid3X3, Bookmark, UserRoundPlus } from "lucide-react";
 import { useReel } from "../hooks/useReel";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../auth/hooks/useAuth";
+import { useEffect } from "react";
 const dummyUser = {
   username: "mayank_dev",
   bio: "Full Stack Developer 🚀",
@@ -12,7 +13,10 @@ const dummyUser = {
 
 export default function Profile() {
   const navigate = useNavigate();
-  const { myReel } = useReel();
+  const { myReel, handleGetMyReel } = useReel();
+  useEffect(() => {
+    handleGetMyReel()
+  },[])
   const { user } = useAuth();
   const username = user?.username || "Guest"
   return (

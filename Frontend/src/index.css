@@ -19,6 +19,15 @@ body,
   -ms-overflow-style: none;
 }
 
-.scrollbar-none::-webkit-scrollbar {
+::-webkit-scrollbar {
   display: none;
+}
+
+button{
+  cursor: pointer;
+  transition: all ease-in 0.3s;
+}
+
+button:active {
+  scale: 0.95;
 }

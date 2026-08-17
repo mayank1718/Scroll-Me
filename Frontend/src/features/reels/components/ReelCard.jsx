@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Heart, MessageCircle, Send } from "lucide-react";
 
-const ReelCard = ({ reel, like, unlike }) => {
+const ReelCard = ({ reel, like, unlike, handleOpenComment }) => {
   const videoRef = useRef(null);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -87,10 +87,8 @@ const ReelCard = ({ reel, like, unlike }) => {
           </button>
 
           {/* Comment */}
-          <button className="flex flex-col items-center gap-1 text-white">
+          <button onClick={handleOpenComment} className="flex flex-col items-center gap-1 text-white">
             <MessageCircle size={22} />
-
-            <span className="text-xs font-medium">3</span>
           </button>
 
           {/* Share */}
