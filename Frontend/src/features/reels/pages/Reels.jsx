@@ -4,9 +4,19 @@ import { useReel } from "../hooks/useReel";
 import CommentBox from "../components/CommentBox";
 
 const Reels = () => {
-  const [showComment, setShowComment] = useState(false)
-  const { getFeed, reelFeed, loading, handleLikeReel, handleUnlikeReel } =
-    useReel();
+  const [showComment, setShowComment] = useState(false);
+  const [selectedReel, setSelectedReel] = useState(null);
+  const [text, setText] = useState("");
+  const {
+    getFeed,
+    reelFeed,
+    loading,
+    handleLikeReel,
+    handleUnlikeReel,
+    handleGetComment,
+    handleSendComment,
+    comments,
+  } = useReel();
 
   useEffect(() => {
     getFeed();
@@ -28,18 +38,43 @@ const Reels = () => {
     handleUnlikeReel({ reelId });
   };
 
-  const handleOpenComment = () => {
-    setShowComment(true)
+  const handleOpenComment = (reel) => {
+    setShowComment(true);
+    setSelectedReel(reel);
+    handleGetComment(reel._id);
+  };
+
+  const sendComment = ()=>{
+    handleSendComment(selectedReel._id,text)
   }
 
   return (
     <div className="h-[calc(100vh-64px)] snap-y snap-mandatory overflow-y-auto scrollbar-none bg-black">
       {reelFeed.map((reel) => {
         return (
-          <ReelCard like={like} key={reel._id} reel={reel} handleOpenComment={handleOpenComment} unlike={unlike} />
+          <>
+            <ReelCard
+              like={like}
+              key={reel._id}
+              reel={reel}
+              handleOpenComment={handleOpenComment}
+              unlike={unlike}
+            />
+            <div className="absolute z-50 bottom-12 flex items-center w-full left-[50%] -translate-x-[50%] ">
+              {showComment && selectedReel && (
+                <CommentBox
+                  setShowComment={setShowComment}
+                  reel={selectedReel}
+                  comments={comments}
+                  text={text}
+                  setText={setText}
+                  sendComment = {sendComment}
+                />
+              )}
+            </div>
+          </>
         );
       })}
-      <div  className="absolute z-50 bottom-12 flex items-center w-full left-[50%] -translate-x-[50%] ">{showComment && <CommentBox setShowComment={setShowComment} />}</div>
     </div>
   );
 };

@@ -33,8 +33,10 @@ export async function unlikeReel({ reelId }) {
   return response.data;
 }
 
-export async function sendComment({ reelId }) {
-  const response = await api.post("/api/comments/" + reelId);
+export async function sendComment({ reelId, text }) {
+  console.log(text)
+  const response = await api.post("/api/comments/" + reelId,  {text});
+  console.log(response.data)
   return response.data;
 }
 

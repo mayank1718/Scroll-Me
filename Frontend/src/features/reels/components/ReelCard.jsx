@@ -87,7 +87,9 @@ const ReelCard = ({ reel, like, unlike, handleOpenComment }) => {
           </button>
 
           {/* Comment */}
-          <button onClick={handleOpenComment} className="flex flex-col items-center gap-1 text-white">
+          <button onClick={() => {
+            handleOpenComment(reel)
+          }} className="flex flex-col items-center gap-1 text-white">
             <MessageCircle size={22} />
           </button>
 
