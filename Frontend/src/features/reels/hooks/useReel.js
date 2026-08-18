@@ -63,9 +63,7 @@ export function useReel() {
     console.log(reelId);
     console.log(text);
     const data = await sendComment({reelId, text} );
-    console.log(data)
-    setComments((prev) => [...prev, data.text]);
-    handleGetComment(reelId)
+    setComments(prev => [...prev, data.comment]) 
   }
 
   return {

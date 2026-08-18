@@ -11,11 +11,13 @@ async function createComment(req, res) {
       message: "reel not found",
     });
   }
-  const comment = await commentModel.create({
+  const result = await commentModel.create({
     reel: reelId,
     user: user,
     text,
   });
+
+  const comment = await result.populate("user", "username");
 
   res.status(200).json({
     message: "comment send successfully",

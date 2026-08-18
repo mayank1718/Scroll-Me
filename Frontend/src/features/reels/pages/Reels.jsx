@@ -45,7 +45,8 @@ const Reels = () => {
   };
 
   const sendComment = ()=>{
-    handleSendComment(selectedReel._id,text)
+    handleSendComment(selectedReel._id, text)
+    setText("")
   }
 
   return (
@@ -63,8 +64,8 @@ const Reels = () => {
             <div className="absolute z-50 bottom-12 flex items-center w-full left-[50%] -translate-x-[50%] ">
               {showComment && selectedReel && (
                 <CommentBox
+                  key={reel._id}
                   setShowComment={setShowComment}
-                  reel={selectedReel}
                   comments={comments}
                   text={text}
                   setText={setText}
