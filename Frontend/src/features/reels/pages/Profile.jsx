@@ -1,28 +1,36 @@
-import { Settings, Grid3X3, Bookmark, UserRoundPlus } from "lucide-react";
+import {
+  Settings,
+  Grid3X3,
+  Bookmark,
+  UserRoundPlus,
+  UserRound,
+  ArrowLeft,
+} from "lucide-react";
 import { useReel } from "../hooks/useReel";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../auth/hooks/useAuth";
 import { useEffect } from "react";
-const dummyUser = {
-  username: "mayank_dev",
-  bio: "Full Stack Developer 🚀",
-  profilePic: "https://i.pravatar.cc/150?img=12",
-  followers: 1250,
-  following: 380,
-};
+import { useFollow } from "../../Follow/hooks/useFollow";
 
 export default function Profile() {
   const navigate = useNavigate();
   const { myReel, handleGetMyReel } = useReel();
+  const { followData, handleGetFollowData } = useFollow();
   useEffect(() => {
-    handleGetMyReel()
-  },[])
+    handleGetMyReel();
+    handleGetFollowData();
+  }, []);
   const { user } = useAuth();
-  const username = user?.username || "Guest"
+  const username = user?.username || "Guest";
   return (
     <div className="min-h-screen bg-black/15 text-slate-200">
       {/* Header */}
       <div className="mx-auto max-w-3xl px-4 py-6">
+        <button
+          onClick={() => navigate("/reels")}
+          aria-label="Go back to reels">
+          <ArrowLeft size={22} />
+        </button>
         {/* Top bar */}
         <div className="mb-8 flex items-center justify-between">
           <h1 className="text-xl font-bold">{username}</h1>
@@ -35,13 +43,17 @@ export default function Profile() {
         {/* Profile info */}
         <div className="flex gap-6">
           {/* Profile picture */}
-          <div className="shrink-0">
-            <img
-              src={dummyUser.profilePic}
-              alt="profile"
-              className="h-24 w-24 rounded-full object-cover
+          <div className="shrink-0 w-15 h-15 rounded-full border-2 flex items-center justify-center">
+            {user?.profilePic ? (
+              <img
+                src={user.profilePic}
+                alt="profile"
+                className="h-24 w-24 rounded-full object-cover
                          ring-2 bg-gray-700 p-0.5"
-            />
+              />
+            ) : (
+              <UserRound size={28} />
+            )}
           </div>
 
           {/* Stats + buttons */}
@@ -52,13 +64,21 @@ export default function Profile() {
                 <p className="text-sm text-zinc-400">Posts</p>
               </div>
 
-              <div className="cursor-pointer">
-                <p className="font-bold">{dummyUser.followers}</p>
+              <div
+                onClick={() => {
+                  navigate("/follow");
+                }}
+                className="cursor-pointer">
+                <p className="font-bold">{followData.followers.length}</p>
                 <p className="text-sm text-zinc-400">Followers</p>
               </div>
 
-              <div className="cursor-pointer">
-                <p className="font-bold">{dummyUser.following}</p>
+              <div
+                onClick={() => {
+                  navigate("/follow");
+                }}
+                className="cursor-pointer">
+                <p className="font-bold">{followData.following.length}</p>
                 <p className="text-sm text-zinc-400">Following</p>
               </div>
             </div>
@@ -83,8 +103,10 @@ export default function Profile() {
 
         {/* Bio */}
         <div className="mt-5">
-          <h2 className="font-semibold">{dummyUser.username}</h2>
-          <p className="mt-1 text-sm text-zinc-300">{dummyUser.bio}</p>
+          <h2 className="font-semibold">{username}</h2>
+          <p className="mt-1 text-sm text-zinc-300">
+            {user?.bio ? user.bio : "Write about your-self"}
+          </p>
         </div>
       </div>
 

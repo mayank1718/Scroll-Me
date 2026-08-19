@@ -1,7 +1,6 @@
 import { UserRound } from "lucide-react";
 
 const Follower = ({ followers, loading, handleFollow, following }) => {
-  console.log(following);
   const followingIds = following.map((item) => item.followee._id.toString());
 
   return (
@@ -22,7 +21,6 @@ const Follower = ({ followers, loading, handleFollow, following }) => {
             const isFollowing = followingIds.includes(
               item.follower._id.toString(),
             );
-            console.log(isFollowing);
             return (
               <div
                 key={item._id || user._id}

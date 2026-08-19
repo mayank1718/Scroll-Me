@@ -25,10 +25,17 @@ export function AppRouter() {
 
         {/* /reels */}
         <Route path="reels" element={<Reels />} />
+        <Route path="profile" element={<Profile />} />
       </Route>
       <Route path="/upload-reel" element={<UploadReel />} />
-      <Route path="/profile" element={<Profile />} />
-      <Route path="/follow" element={<Protected><Follow /></Protected>} />
+      <Route
+        path="/follow"
+        element={
+          <Protected>
+            <Follow />
+          </Protected>
+        }
+      />
 
       {/* Authentication */}
       <Route path="/login" element={<Login />} />
