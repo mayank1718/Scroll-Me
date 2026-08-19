@@ -7,6 +7,7 @@ import Protected from "./features/auth/components/Protected";
 import UploadReel from "./features/reels/models/UploadReel";
 import Profile from "./features/reels/pages/Profile";
 import UploadPost from "./features/reels/models/UploadReel";
+import Follow from "./features/Follow/pages/Follow";
 
 export function AppRouter() {
   return (
@@ -27,6 +28,7 @@ export function AppRouter() {
       </Route>
       <Route path="/upload-reel" element={<UploadReel />} />
       <Route path="/profile" element={<Profile />} />
+      <Route path="/follow" element={<Protected><Follow /></Protected>} />
 
       {/* Authentication */}
       <Route path="/login" element={<Login />} />
