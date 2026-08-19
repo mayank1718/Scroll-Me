@@ -1,5 +1,6 @@
 const followModel = require("../models/follow.model");
 const userModel = require("../models/user.model");
+const mongoose = require("mongoose");
 
 async function follow(req, res) {
   const followee = req.params.userId;
@@ -66,4 +67,24 @@ async function getAllUsers(req, res) {
   });
 }
 
-module.exports = { follow, getAllUsers };
+async function unfollowUser(req, res) {
+  const followee = req.params.userId;
+  const follower = req.user.userId;
+
+  const followData = await followModel
+    .findOneAndDelete({
+      followee: followee,
+      follower: follower,
+    })
+    .populate("followee", "username");
+  if (!followData) {
+    return res.status(400).json({
+      message: `you not follow ${req.followee.username}`,
+    });
+  }
+  res.status(200).json({
+    message: ` you unfollow ${followData.followee.username}`,
+  });
+}
+
+module.exports = { follow, getAllUsers, unfollowUser };

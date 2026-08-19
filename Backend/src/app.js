@@ -21,6 +21,6 @@ const followRoute = require("./routes/follow.route");
 app.use("/api/auth", authRoute);
 app.use("/api/reels", reelRoute);
 app.use("/api/comments", commentRoute);
-app.use("/api/follow", followRoute);
+app.use("/api", followRoute);
 
 module.exports = app;
