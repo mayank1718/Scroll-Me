@@ -7,7 +7,13 @@ import { useFollow } from "../hooks/useFollow";
 
 const Follow = () => {
   const [activeTab, setActiveTab] = useState("followers");
-  const { followData, loading, handleGetFollowData, handleFollow } = useFollow();
+  const {
+    followData,
+    loading,
+    handleGetFollowData,
+    handleFollow,
+    handleUnfollow,
+  } = useFollow();
 
   useEffect(() => {
     handleGetFollowData();
@@ -23,9 +29,20 @@ const Follow = () => {
       />
       <div className="mx-auto max-w-2xl px-4 pb-12">
         {activeTab === "followers" ? (
-          <Follower followers={followData.followers} loading={loading} />
+          <Follower
+            followers={followData.followers}
+            activeTab={activeTab}
+            following={followData.following}
+            loading={loading}
+            handleFollow={handleFollow}
+          />
         ) : (
-          <Following following={followData.following} loading={loading} />
+          <Following
+            following={followData.following}
+            activeTab={activeTab}
+            handleUnfollow={handleUnfollow}
+            loading={loading}
+          />
         )}
 
         <section className="mt-8 border-t border-zinc-800 pt-6">

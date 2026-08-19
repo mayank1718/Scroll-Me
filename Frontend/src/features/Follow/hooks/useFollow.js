@@ -1,5 +1,9 @@
- import { useContext } from "react";
-import { followUser, getFollowData } from "../services/follow.api";
+import { useContext } from "react";
+import {
+  followUser,
+  getFollowData,
+  unfollowUser,
+} from "../services/follow.api";
 import { FollowContext } from "../folllow.context";
 
 export function useFollow() {
@@ -30,5 +34,16 @@ export function useFollow() {
     await handleGetFollowData();
   };
 
-  return { followData, loading, handleGetFollowData, handleFollow };
+    const handleUnfollow = async (userId) => {
+    await unfollowUser(userId);
+    await handleGetFollowData();
+  };
+
+  return {
+    followData,
+    loading,
+    handleUnfollow,
+    handleGetFollowData,
+    handleFollow,
+  };
 }
