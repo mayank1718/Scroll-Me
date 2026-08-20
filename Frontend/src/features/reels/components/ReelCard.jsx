@@ -1,7 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Heart, MessageCircle, Send } from "lucide-react";
 
-const ReelCard = ({ reel, like, unlike, handleOpenComment }) => {
+const ReelCard = ({
+  reel,
+  like,
+  unlike,
+  handleOpenComment,
+  isFollowing,
+  handleFollow,
+}) => {
   const videoRef = useRef(null);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -87,9 +94,11 @@ const ReelCard = ({ reel, like, unlike, handleOpenComment }) => {
           </button>
 
           {/* Comment */}
-          <button onClick={() => {
-            handleOpenComment(reel)
-          }} className="flex flex-col items-center gap-1 text-white">
+          <button
+            onClick={() => {
+              handleOpenComment(reel);
+            }}
+            className="flex flex-col items-center gap-1 text-white">
             <MessageCircle size={22} />
           </button>
 
@@ -134,12 +143,14 @@ const ReelCard = ({ reel, like, unlike, handleOpenComment }) => {
 
             {/* Username */}
             <span className="truncate text-sm font-semibold">
-              @{reel.userId.username}
+              @{reel?.userId?.username}
             </span>
 
             {/* Follow */}
-            <button
-              className="
+            {!isFollowing ? (
+              <button
+                onClick={()=>{handleFollow(reel.userId._id)}}
+                className="
                 shrink-0
                 rounded-md
                 border
@@ -152,8 +163,9 @@ const ReelCard = ({ reel, like, unlike, handleOpenComment }) => {
                 hover:bg-white
                 hover:text-black
               ">
-              Follow
-            </button>
+                Follow
+              </button>
+            ) : null}
           </div>
 
           {/* Caption */}

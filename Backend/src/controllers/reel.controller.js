@@ -15,7 +15,7 @@ async function createReel(req, res) {
   const reel = await reelModel.create({
     reelUrl: reelFile.url,
     caption,
-    user: userId,
+    userId: userId,
   });
 
   res.status(200).json({
@@ -47,7 +47,7 @@ async function getReelDetails(req, res) {
 
 async function getMyReel(req, res) {
   const userId = req.user.userId;
-  const myReel = await reelModel.find({ userId });
+  const myReel = await reelModel.find({ userId }).populate("userId", "username");
   if (!myReel) {
     return res.status(400).json({
       message: "reel not found",
@@ -100,7 +100,7 @@ async function unlikeReel(req, res) {
 }
 
 async function getFeed(req, res) {
-  const user = req.user;
+  const user = req.user.userId;
   const reels = await reelModel.find().populate("userId", "username").lean();
   const result = await Promise.all(
     reels.map(async (reel) => {

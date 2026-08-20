@@ -17,8 +17,6 @@ const UploadReel = () => {
 
   const handleFileChange = () => {
     const selectedFile = inputFile.current.files[0];
-    console.log(caption);
-
     if (selectedFile) {
       setFile(selectedFile);
     }
