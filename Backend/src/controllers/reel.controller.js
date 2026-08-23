@@ -105,7 +105,7 @@ async function getFeed(req, res) {
   const result = await Promise.all(
     reels.map(async (reel) => {
       const isLiked = await likeModel.findOne({
-        user: user.userId,
+        user: user,
         reel: reel._id,
       });
       reel.isLiked = Boolean(isLiked);
