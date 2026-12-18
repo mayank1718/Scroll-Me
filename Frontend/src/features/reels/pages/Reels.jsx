@@ -59,7 +59,7 @@ const Reels = () => {
     <div className="h-[calc(100vh-64px)] snap-y snap-mandatory overflow-y-auto scrollbar-none bg-black">
       {reelFeed.map((reel) => {
         const reelUserId = reel.userId._id.toString();
-        const loggedInUserId = user._id.toString();
+        const loggedInUserId = user._id?.toString();
         const isFollowing = reelUserId === loggedInUserId || followingIds.includes(reelUserId);
         return (
           <>

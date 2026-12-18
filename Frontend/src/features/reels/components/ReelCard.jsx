@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Heart, MessageCircle, Send } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const ReelCard = ({
   reel,
@@ -11,6 +12,7 @@ const ReelCard = ({
 }) => {
   const videoRef = useRef(null);
   const [isPaused, setIsPaused] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const video = videoRef.current;
@@ -142,14 +144,20 @@ const ReelCard = ({
               "></div>
 
             {/* Username */}
-            <span className="truncate text-sm font-semibold">
+            <span
+              onClick={() => {
+                navigate(`/other-user/${reel.userId._id}`);
+              }}
+              className="truncate text-sm font-semibold">
               @{reel?.userId?.username}
             </span>
 
             {/* Follow */}
             {!isFollowing ? (
               <button
-                onClick={()=>{handleFollow(reel.userId._id)}}
+                onClick={() => {
+                  handleFollow(reel.userId._id);
+                }}
                 className="
                 shrink-0
                 rounded-md
